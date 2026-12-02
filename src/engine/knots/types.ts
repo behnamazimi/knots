@@ -1,3 +1,5 @@
+import type { RopePhysics } from "../sim/rope";
+
 export type Vec3 = [number, number, number];
 
 /** A point a guide passes through. Leave out `p` to hold still at the previous point. */
@@ -61,6 +63,11 @@ export interface KnotDef {
   summary: string;
   ropes: RopeDef[];
   props?: Prop[];
+  /**
+   * Rope material values that differ from the shared `DEFAULT_PHYSICS`, for a knot that needs them
+   * to hold or slide as it should. Keep it rare: every knot should look like the same rope.
+   */
+  physics?: Partial<RopePhysics>;
   duration: number;
   steps: Step[];
   guides: Guide[];

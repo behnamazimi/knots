@@ -1,4 +1,4 @@
-import { DEFAULT_PHYSICS, type RopePhysics } from "../../../engine/sim/rope";
+import type { RopePhysics } from "../../../engine/sim/rope";
 
 export const SLIDERS: {
   key: keyof RopePhysics;
@@ -15,9 +15,9 @@ export const SLIDERS: {
   { key: "internalDamping", label: "Internal damping", min: 0, max: 0.5, step: 0.01 },
 ];
 
-/** Rope physics from the URL (`?tune&bend=0.015&mass=1.5`), defaults for anything left out. */
-export function physicsFromParams(params: URLSearchParams): RopePhysics {
-  const p = { ...DEFAULT_PHYSICS };
+/** Rope physics from the URL (`?tune&bend=0.015&mass=1.5`), `base` (the knot's) for anything left out. */
+export function physicsFromParams(params: URLSearchParams, base: RopePhysics): RopePhysics {
+  const p = { ...base };
   for (const { key } of SLIDERS) {
     const v = Number(params.get(key));
     if (params.has(key) && Number.isFinite(v) && v >= 0) p[key] = v;
@@ -25,10 +25,10 @@ export function physicsFromParams(params: URLSearchParams): RopePhysics {
   return p;
 }
 
-/** Writes `physics` into `params`, leaving out values that equal the defaults. */
-export function writePhysics(params: URLSearchParams, physics: RopePhysics) {
+/** Writes `physics` into `params`, leaving out values that equal `base` (the knot's). */
+export function writePhysics(params: URLSearchParams, physics: RopePhysics, base: RopePhysics) {
   for (const { key } of SLIDERS) {
-    if (physics[key] === DEFAULT_PHYSICS[key]) params.delete(key);
+    if (physics[key] === base[key]) params.delete(key);
     else params.set(key, String(physics[key]));
   }
 }

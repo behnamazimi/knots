@@ -1,6 +1,6 @@
 import type { KnotDef } from "../knots/types";
 import { firstFrame, frameCount, type BakeChunk } from "../sim/bake";
-import { DEFAULT_PHYSICS, FPS, particleCount, type RopePhysics } from "../sim/rope";
+import { FPS, knotPhysics, particleCount, type RopePhysics } from "../sim/rope";
 
 /**
  * Baked frames of one knot. The simulation fills it from a worker while the user
@@ -19,7 +19,7 @@ export class Timeline {
   private readonly out = { positions: new Float32Array(0), normals: new Float32Array(0) };
   private readonly worker: Worker;
 
-  constructor(knot: KnotDef, onProgress: () => void, physics: RopePhysics = DEFAULT_PHYSICS) {
+  constructor(knot: KnotDef, onProgress: () => void, physics: RopePhysics = knotPhysics(knot)) {
     this.counts = knot.ropes.map(particleCount);
     this.n = this.counts.reduce((a, b) => a + b, 0);
     this.total = frameCount(knot);

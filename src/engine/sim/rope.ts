@@ -46,6 +46,11 @@ export const DEFAULT_PHYSICS: RopePhysics = {
   internalDamping: 0.2,
 };
 
+/** The rope a knot is tied in: the shared material, with any values the knot sets for itself. */
+export function knotPhysics(knot: KnotDef): RopePhysics {
+  return { ...DEFAULT_PHYSICS, ...knot.physics };
+}
+
 /** Particles along the rope. Spacing below the radius leaves no gap for other rope to slip through. */
 export function particleCount(rope: RopeDef): number {
   return Math.ceil(rope.length / (0.8 * rope.radius)) + 1;
@@ -133,7 +138,7 @@ export class RopeSim {
 
   constructor(
     knot: KnotDef,
-    private readonly physics: RopePhysics = DEFAULT_PHYSICS,
+    private readonly physics: RopePhysics = knotPhysics(knot),
   ) {
     const counts = knot.ropes.map(particleCount);
     const n = (this.n = counts.reduce((sum, c) => sum + c, 0));

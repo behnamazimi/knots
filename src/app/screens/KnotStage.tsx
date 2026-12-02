@@ -3,6 +3,7 @@ import type { KnotDef } from "../../engine/knots/types";
 import type { Player } from "../../engine/playback/player";
 import type { KnotViewer } from "../../engine/render/viewer";
 import { createKnotSession } from "../../engine/session";
+import { knotPhysics } from "../../engine/sim/rope";
 import { PlayerBar, ShareButton } from "../features/player";
 import { Tuner, type physicsFromParams } from "../features/tuner";
 import { ResetViewButton, ViewerCanvas, type StartViewer } from "../features/viewer";
@@ -60,7 +61,7 @@ export function KnotStage({
           </>
         }
       />
-      <Tuner />
+      <Tuner base={knotPhysics(knot)} />
     </div>
   );
 }
