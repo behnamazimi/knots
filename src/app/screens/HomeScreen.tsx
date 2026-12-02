@@ -4,7 +4,7 @@ import { knots } from "../../engine/knots";
 import { Player } from "../../engine/playback/player";
 import { KnotGrid } from "../features/picker";
 import { StargazerStrip } from "../features/stargazers";
-import { physicsFromParams } from "../features/tuner";
+import { knotPhysics } from "../../engine/sim/rope";
 import { REPO_URL, STARGAZERS_DATA, knotPath } from "../shared/site";
 import { SiteFooter, SiteHeader } from "../shared/ui/SiteChrome";
 import { KnotStage } from "./KnotStage";
@@ -39,7 +39,7 @@ export function HomeScreen() {
           <KnotStage
             knot={first}
             player={player}
-            physics={physicsFromParams(new URLSearchParams())}
+            physics={knotPhysics(first)}
             className={styles.stage}
           />
         </section>

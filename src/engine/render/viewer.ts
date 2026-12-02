@@ -33,6 +33,7 @@ export class KnotViewer {
     this.session = session;
     this.firstDraw = onFirstDraw ?? null;
     const { knot, timeline } = session;
+    this.stage.setDefaultView(knot.camera);
     const anisotropy = this.stage.renderer.capabilities.getMaxAnisotropy();
     this.ropes = knot.ropes.map((def, k) => {
       const color = def.color ?? NATURAL_ROPE;

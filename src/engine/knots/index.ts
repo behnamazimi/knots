@@ -6,6 +6,7 @@ import { overhand } from "./overhand";
 import { poachersKnot } from "./poachers-knot";
 import { slipKnot } from "./slip-knot";
 import { squareKnot } from "./square-knot";
+import { tautLineHitch } from "./taut-line-hitch";
 import type { KnotDef } from "./types";
 import { zeppelin } from "./zeppelin";
 
@@ -16,6 +17,7 @@ export const knots: KnotDef[] = [
   figureEight,
   bowline,
   cloveHitch,
+  tautLineHitch,
   zeppelin,
   squareKnot,
   poachersKnot,

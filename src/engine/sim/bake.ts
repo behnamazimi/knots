@@ -1,6 +1,6 @@
 import type { KnotDef } from "../knots/types";
 import { MaterialFrames } from "./frames";
-import { DEFAULT_PHYSICS, FPS, RopeSim, type RopePhysics } from "./rope";
+import { FPS, RopeSim, knotPhysics, type RopePhysics } from "./rope";
 
 export interface BakeChunk {
   start: number;
@@ -18,7 +18,7 @@ export function bake(
   knot: KnotDef,
   onChunk: (chunk: BakeChunk) => void,
   chunkSize = 30,
-  physics: RopePhysics = DEFAULT_PHYSICS,
+  physics: RopePhysics = knotPhysics(knot),
 ): void {
   const sim = new RopeSim(knot, physics);
   const capture = capturer(sim);
@@ -37,7 +37,7 @@ export function bake(
 }
 
 /** The knot's first frame (its start pose), cheap enough to compute on the main thread while the rest bakes. */
-export function firstFrame(knot: KnotDef, physics: RopePhysics = DEFAULT_PHYSICS): BakeChunk {
+export function firstFrame(knot: KnotDef, physics: RopePhysics = knotPhysics(knot)): BakeChunk {
   const sim = new RopeSim(knot, physics);
   const frames = new Float32Array(sim.n * 3);
   const normals = new Float32Array(sim.n * 3);

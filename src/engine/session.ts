@@ -1,7 +1,7 @@
 import type { KnotDef } from "./knots/types";
 import type { Player } from "./playback/player";
 import { Timeline } from "./playback/timeline";
-import { DEFAULT_PHYSICS, type RopePhysics } from "./sim/rope";
+import { knotPhysics, type RopePhysics } from "./sim/rope";
 
 /** One knot being watched: its frames baking in a worker and the playback over them. */
 export interface KnotSession {
@@ -19,7 +19,7 @@ export interface KnotSession {
 export function createKnotSession(
   knot: KnotDef,
   player: Player,
-  physics: RopePhysics = DEFAULT_PHYSICS,
+  physics: RopePhysics = knotPhysics(knot),
 ): KnotSession {
   const timeline = new Timeline(knot, () => player.setReady(timeline.ready), physics);
   return { knot, timeline, player, dispose: () => timeline.dispose() };

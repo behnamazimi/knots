@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import type { Prop } from "../knots/types";
+import type { KnotDef, Prop } from "../knots/types";
 
 const BACKGROUND = "#ece7de";
 const RESET_TIME = 400; // ms for the camera to ease back to the default view
@@ -24,6 +24,12 @@ export function createPropMesh({ kind, a, b, radius }: Prop): THREE.Mesh {
   mesh.receiveShadow = true;
   return mesh;
 }
+
+/** The usual view: about 60° above the table, looking at its middle. */
+const DEFAULT_VIEW = {
+  position: new THREE.Vector3(0.02, 1.15, 0.69),
+  target: new THREE.Vector3(0.02, 0.02, 0.04),
+};
 
 /** Renderer, camera and a softly lit table for the rope to lie on. */
 export function createStage(canvas: HTMLCanvasElement) {
@@ -70,9 +76,9 @@ export function createStage(canvas: HTMLCanvasElement) {
   scene.add(table);
 
   const camera = new THREE.PerspectiveCamera(30, 1, 0.01, 20);
-  camera.position.set(0.02, 1.15, 0.69); // about 60° above the table
+  camera.position.copy(DEFAULT_VIEW.position);
   const controls = new OrbitControls(camera, canvas);
-  controls.target.set(0.02, 0.02, 0.04);
+  controls.target.copy(DEFAULT_VIEW.target);
   controls.enableDamping = true;
   controls.minDistance = 0.25;
   controls.maxDistance = 2.5;
@@ -141,6 +147,12 @@ export function createStage(canvas: HTMLCanvasElement) {
       viewMoved = resized = false;
       renderer.render(scene, camera);
       return true;
+    },
+    /** Makes `view` the default view (leave it out for the usual one) and jumps there. */
+    setDefaultView(view?: KnotDef["camera"]) {
+      controls.position0.set(...(view?.position ?? DEFAULT_VIEW.position.toArray()));
+      controls.target0.set(...(view?.target ?? DEFAULT_VIEW.target.toArray()));
+      controls.reset();
     },
     /** Eases the camera back to the default view; jumps when motion is reduced. */
     resetView(now: number, instant = false) {
