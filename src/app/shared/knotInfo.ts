@@ -84,6 +84,19 @@ export const KNOT_INFO: Record<string, KnotInfo> = {
       "It is easy to adjust, but it can slip when the load turns the rail. Back it up with a half hitch when it matters.",
     related: ["bowline", "poachers-knot"],
   },
+  "taut-line-hitch": {
+    job: "post",
+    type: "Adjustable hitch",
+    line: "An adjustable loop that holds its place on a taut line.",
+    uses: [
+      "Tension a tent guy line from a stake or peg.",
+      "Hang a clothesline or tarp ridge line you can tighten later.",
+      "Tie down a load with a line you may need to take up.",
+    ],
+    watch:
+      "It grips best on rope under steady tension. On stiff or slippery rope add an extra turn inside the loop.",
+    related: ["clove-hitch", "bowline"],
+  },
   zeppelin: {
     job: "join",
     type: "Bend",

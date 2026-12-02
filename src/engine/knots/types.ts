@@ -63,6 +63,8 @@ export interface KnotDef {
   summary: string;
   ropes: RopeDef[];
   props?: Prop[];
+  /** Where the camera starts and what it looks at. Leave it out for the usual view from above the table. */
+  camera?: { position: Vec3; target: Vec3 };
   /**
    * Rope material values that differ from the shared `DEFAULT_PHYSICS`, for a knot that needs them
    * to hold or slide as it should. Keep it rare: every knot should look like the same rope.
