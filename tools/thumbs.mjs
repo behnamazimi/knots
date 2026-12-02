@@ -23,10 +23,10 @@ const BIG = { width: 1200, height: 900 };
 const WIDE = { "daisy-chain": 1.6 };
 const index = await browser.newPage({ viewport: SMALL });
 await index.goto(base);
-// The picker's cards link to /knots/<id>/.
-const ids = await index.$$eval("dialog a[href^='/knots/']", (links) =>
-  links.map((a) => decodeURIComponent(new URL(a.href).pathname.split("/")[2])),
-);
+// The home page's knot cards link to /knots/<id>/; some knots are linked more than once.
+const ids = await index.$$eval("a[href^='/knots/']", (links) => [
+  ...new Set(links.map((a) => decodeURIComponent(new URL(a.href).pathname.split("/")[2]))),
+]);
 
 await index.close();
 
