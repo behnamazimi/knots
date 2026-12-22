@@ -48,22 +48,19 @@ export const sheetBend: KnotDef = {
     { t: 12.8, title: "Done: a sheet bend" },
   ],
   guides: [
-    // Fold the bight, then lift its curved end to let blue enter from below.
-    {
-      rope: 1,
-      at: LEG / TAN,
-      grab: 0.2,
-      force: 45,
-      path: [{ t: 2.3, p: [0, THICK, W] }, { t: 2.8 }],
-    },
+    // Let the tip lead the fold before drawing the bight to the left.
     {
       rope: 1,
       at: 1,
       grab: 0.2,
-      path: [
-        { t: 0.8, p: [-0.24, 0.03, -0.11] },
-        { t: 2.6, p: [TAIL, THICK, -W] },
-      ],
+      path: [{ t: 0.6, p: [-0.19, THICK, -0.06] }, { t: 1.9, p: [TAIL, THICK, -W] }, { t: 2.6 }],
+    },
+    {
+      rope: 1,
+      at: (LEG + TURN / 2) / TAN,
+      grab: 1.55,
+      force: 45,
+      path: [{ t: 2.5, p: [-W, THICK, 0] }, { t: 2.6 }],
     },
     {
       rope: 1,
