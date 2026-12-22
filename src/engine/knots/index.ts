@@ -4,6 +4,7 @@ import { daisyChain } from "./daisy-chain";
 import { figureEight } from "./figure-eight";
 import { overhand } from "./overhand";
 import { poachersKnot } from "./poachers-knot";
+import { sheetBend } from "./sheet-bend";
 import { slipKnot } from "./slip-knot";
 import { squareKnot } from "./square-knot";
 import { tautLineHitch } from "./taut-line-hitch";
@@ -19,6 +20,7 @@ export const knots: KnotDef[] = [
   cloveHitch,
   tautLineHitch,
   zeppelin,
+  sheetBend,
   squareKnot,
   poachersKnot,
   daisyChain,
