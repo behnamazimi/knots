@@ -107,7 +107,16 @@ export const KNOT_INFO: Record<string, KnotInfo> = {
       "Tie a join you will need to take apart again afterwards.",
     ],
     watch: "It has several steps. Leave long tails and check the shape before you load it.",
-    related: ["square-knot", "bowline"],
+    related: ["square-knot", "bowline", "sheet-bend"],
+  },
+  "sheet-bend": {
+    job: "join",
+    type: "Bend",
+    line: "Joins two ropes of varying thickness or material.",
+    uses: ["Join two ropes.", "Netting."],
+    watch:
+      "Make the bight with the thicker rope. Leave both tails long and check that they come out on the same side of the knot.",
+    related: ["zeppelin", "square-knot"],
   },
   "square-knot": {
     job: "join",
@@ -120,7 +129,7 @@ export const KNOT_INFO: Record<string, KnotInfo> = {
     ],
     watch:
       "Not for loads that matter. It can slip or capsize when pulled hard, and it does not join ropes of different sizes well.",
-    related: ["zeppelin", "bowline"],
+    related: ["zeppelin", "bowline", "sheet-bend"],
   },
   "poachers-knot": {
     job: "loop",

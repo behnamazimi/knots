@@ -12,6 +12,7 @@ const FINGERPRINTS: Record<string, string> = {
   "clove-hitch": "e47109ab703c",
   "taut-line-hitch": "00f6a29ce517",
   zeppelin: "1d60633c1b56",
+  "sheet-bend": "4946e14483d3",
   "square-knot": "5ad8a78873cf",
   "poachers-knot": "e896f68b2854",
   "daisy-chain": "58a16779bccd",
